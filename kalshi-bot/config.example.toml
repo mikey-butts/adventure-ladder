@@ -1,0 +1,33 @@
+# Copy to config.toml and edit. Every key is optional; defaults are shown.
+
+mode = "paper"                 # "paper" or "live"
+env = "prod"                   # "prod" or "demo" (Kalshi's fake-money sandbox, for testing live orders)
+live_trading_enabled = false   # second switch: live orders also need this AND the `--live` flag
+starting_bankroll = 1000.0     # paper-trading starting cash, in dollars
+data_dir = "data"
+
+[scan]
+max_pages = 20                 # 1000 markets per page
+min_volume_24h = 500           # skip thin markets
+max_spread_cents = 4           # skip wide books (you lose the spread on entry)
+min_hours_to_close = 1.0
+max_days_to_close = 30.0       # capital tied up for months compounds slowly
+exclude_ticker_prefixes = ["KXMVE"]   # multi-leg parlay markets
+
+[strategy]
+min_edge = 0.03                # required edge per $1 contract after fees (3 cents)
+kelly_multiplier = 0.25        # quarter Kelly: much lower variance for a small loss of growth
+fee_rate = 0.07
+estimates_file = "estimates.json"
+use_longshot_bias = true       # an unproven idea: check it in paper trading before trusting it
+longshot_threshold = 0.10
+longshot_shrink = 0.35
+
+[risk]
+floor = 600.0                  # stop opening positions if equity drops to $600
+daily_loss_limit = 100.0       # pause for the day after losing $100
+max_trade_fraction = 0.05      # at most 5% of equity per order
+max_event_fraction = 0.10      # at most 10% of equity on one event (its markets are correlated)
+max_total_exposure_fraction = 0.60
+max_open_positions = 20
+max_orders_per_cycle = 5

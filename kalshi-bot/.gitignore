@@ -1,0 +1,8 @@
+# Never commit API keys or trading records.
+*.pem
+*.key
+.env
+data/
+config.toml
+estimates.json
+__pycache__/
